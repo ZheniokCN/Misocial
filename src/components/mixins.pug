@@ -1,0 +1,92 @@
+-
+    let mainMenu = [
+        ['Home', 'index.html'],
+        ['Why MISOCIAL', '#'],
+        ['Features', '#'],
+        ['Articles', '#'],
+        ['Pricing', '#'],
+    ]
+
+mixin menu(mainMenu, colorTheme='light')
+    .navigation
+        a(href="index.html" class="logo")
+            img(src="assets/images/logo.svg", alt="logo")
+            | MISOCIAL
+        nav.nav.flex.gap-sixty
+            ul(class=colorTheme).menu.flex
+                for item in mainMenu 
+                    li
+                        a(href=item[1]) #{item[0]}
+            p(class=colorTheme).cta_empty
+                    a(href="#").btn get started
+-
+    let cardInfo = {
+        satelite: {
+            img: "assets/images/satelite.svg",
+            alt: "satelite",
+            personal: "personal",
+            currency: "$",
+            price: 0,
+            isMonth: true,
+            description: [
+                "Lorem ipsum dolor sit amet.",
+                "sed do eiusmod tempor incididunt ut.",
+                "Labore et dolore magna aliqua.",
+                "quis nostrud exercitation ullamco laboris.",
+                "Ea commodo consequat.",
+            ],
+            btnText: "select plan",
+            btnHref: "#"
+        },
+        mars: {
+            img: "assets/images/mars.svg",
+            alt: "mars",
+            personal: "personal",
+            currency: "$",
+            price: 29,
+            isMonth: true,
+            description: [
+                "Lorem ipsum dolor sit amet.",
+                "sed do eiusmod tempor incididunt ut.",
+                "Labore et dolore magna aliqua.",
+                "quis nostrud exercitation ullamco laboris.",
+                "Ea commodo consequat.",
+            ],
+            btnText: "select plan",
+            btnHref: "#"
+        },
+        rocket: {
+            img: "assets/images/rocket.svg",
+            alt: "rocket",
+            personal: "personal",
+            currency: "$",
+            price: 0,
+            isMonth: true,
+            description: [
+                "Lorem ipsum dolor sit amet.",
+                "sed do eiusmod tempor incididunt ut.",
+                "Labore et dolore magna aliqua.",
+                "quis nostrud exercitation ullamco laboris.",
+                "Ea commodo consequat.",
+            ],
+            btnText: "select plan",
+            btnHref: "#"
+        },
+    }
+
+mixin card(oneCard)
+    figure.card 
+        figcaption.cardBlock
+            img(src=oneCard.img, alt=oneCard.alt)
+            p.personal #{oneCard.personal} 
+            p.price 
+                span.currency #{oneCard.currency} 
+                b #{oneCard.price} 
+                if oneCard.isMonth 
+                    | /month
+                else 
+                    | /year
+            ul.description 
+                for itemText in oneCard.description 
+                    li #{itemText} 
+            a(href=oneCard.btnHref) #{oneCard.btnText}

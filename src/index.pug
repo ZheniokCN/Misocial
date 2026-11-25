@@ -1,0 +1,47 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Document
+        link(rel="stylesheet", href="assets/styles/style.sass")
+        link(rel="preconnect" href="https://fonts.googleapis.com")
+        link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+        link(href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet")
+
+    body 
+        include components/mixins 
+        header
+            .wrapper
+                nav
+                    +menu(mainMenu)
+        main.main
+                .blueBack
+                    .wrapper 
+                        p.upperText.font-14.text-center social marketing & analystics
+                        h1.head.font-84.text-center Pricing Table   
+                        p.textMain.font-16.text-center Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
+                .cardSector
+                    .wrapper
+                        .text-block
+                            p.upperText.font-14 MICOCIAL
+                            h2.head.font-60 Select plan
+                            p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
+                        .grid-cards
+                            +card(cardInfo.satelite)
+                            +card(cardInfo.mars)
+                            +card(cardInfo.rocket)
+                .blue-background
+                    .wrapper
+                        p.upperText.font-14 social marketing & analystics
+                        h2.head.font-60 Take control of your data
+                        p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
+                        .flex.buttons
+                            a(href="#")3
+                            
+                            .btnViolet get started
+                            a(href="#").btnWhite explore features
+        footer
+            .wrapper
+                +menu(mainMenu, "dark")
+        script(type="module" src="/main.js")

@@ -1,0 +1,201 @@
+@import components/mixins
+
+html
+    font-size: 1px
+*
+    padding:0
+    margin:0
+p, h1, h2, h3, a, li, span
+    font-family: "Maven Pro"
+
+header
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+
+.wrapper
+    max-width: 1920px
+    width: 95%
+    margin: 0 auto
+
+.blueBack
+    +gradient("../images/googles.jpg")
+    min-height: 40vh
+
+.blue-background, .cardSector
+    text-align: center
+
+li
+    font-size: 16rem
+
+a
+    text-decoration: none
+
+ul 
+    list-style: none
+
+a.logo
+    min-height: 48rem
+    display:flex
+    align-items: center
+    font-size: 30rem 
+    justify-content: center
+    text-align: center 
+
+a.logo span
+    order: 1
+
+a.logo img
+    width: 100%
+    max-width: 48rem
+
+.text-block
+    padding-top: 120rem
+
+.light
+    .btn
+       +btn($fixed:false)
+       box-sizing: border-box
+
+.dark
+    .btn
+        +btn($fixed: false, $empty: true)
+        box-sizing: border-box
+.card
+    min-height: 648rem
+    padding: 25rem 40rem
+    a
+        +btn()
+        box-sizing: border-box
+
+.cardBlock 
+    display: flex
+    flex-direction: column
+    align-items: center
+    text-align: center
+    width: 100%
+    min-height: 648rem
+    justify-content: center
+
+.price b
+    color: #4f4f6f
+    font-weight: 400
+    font-size: 60rem
+    letter-spacing: -2px
+.price 
+    color: #4f4f6f
+    font-weight: 400
+    font-size: 14rem
+    position: relative
+    padding: 0 10px
+
+.personal
+    font-size: 14rem
+    text-transform: uppercase
+    color: #9fa4af
+    font-weight: 400
+
+.currency
+    color: #4f4f6f  
+    font-weight: 400
+    font-size: 16rem
+    position: absolute
+    left: 0
+    top: 9px
+
+.description
+    font-weight: 400
+    color: #9fa4af
+    font-size: 16rem
+
+
+.buttons a.btnViolet
+    +btn($fixed: false, $empty: true)
+    max-width: 190rem
+    width: 100%
+
+.buttons
+    width: 100%
+    gap: 10rem
+    align-items: center
+    justify-content: center
+
+.buttons a.btnWhite
+    +btn($fixed: true, $empty: false) 
+    max-width: 190rem
+    width: 100%
+    box-shadow: none
+      
+
+.navigation
+    display: flex
+    justify-content: space-between
+    align-items: center
+
+.nav
+    display: flex
+
+.background 
+
+
+.upperText
+    gap: 20rem
+    color: #6e45e2
+    text-transform: uppercase
+    position: relative
+    display: inline-block
+    padding: 0 44rem
+    &:before, &:after
+        content: ""
+        position: absolute
+        display: block
+        width: 24rem
+        min-height: 1rem
+        background-color: #6e45e2
+        top:50%
+        transform: translateY(-50%)
+    &:before
+        left: 0
+    &::after
+        right: 0
+    
+.flex
+    display: flex
+
+.justifyBetween
+    justify-content: space-between
+
+.gap-sixty
+    gap: 60rem
+    
+ul.menu
+    display: flex
+    gap: 60rem
+    align-items: center
+
+ul.menu.dark li a
+    color: #756edc
+
+.head 
+    letter-spacing: -3px;
+    line-height: 1.2
+
+.font-84
+    font-size: 86rem
+
+.font-60
+    font-size: 60rem
+
+.font-16
+    font-size: 16rem
+
+.font-14
+    font-size: 14rem
+
+.font-12
+    font-size: 12rem
+
+.grid-cards
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
