@@ -77,16 +77,19 @@ mixin menu(mainMenu, colorTheme='light')
 mixin card(oneCard)
     figure.card 
         figcaption.cardBlock
-            img(src=oneCard.img, alt=oneCard.alt)
-            p.personal #{oneCard.personal} 
-            p.price 
-                span.currency #{oneCard.currency} 
-                b #{oneCard.price} 
-                if oneCard.isMonth 
-                    | /month
-                else 
-                    | /year
-            ul.description 
-                for itemText in oneCard.description 
-                    li #{itemText} 
-            a(href=oneCard.btnHref) #{oneCard.btnText}
+            img(src=oneCard.img, alt=oneCard.alt).img-figures
+            .priceToBtn
+                .persAndPrice
+                    p.personal #{oneCard.personal} 
+                    p.price 
+                        span.currency #{oneCard.currency} 
+                        b #{oneCard.price} 
+                        if oneCard.isMonth 
+                            | /month
+                        else 
+                            | /year
+                .textAndBtn
+                    ul.description 
+                        for itemText in oneCard.description 
+                            li #{itemText} 
+                    a(href=oneCard.btnHref) #{oneCard.btnText}

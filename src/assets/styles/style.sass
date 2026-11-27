@@ -13,11 +13,16 @@ header
     top: 0
     left: 0
     width: 100%
+    backdrop-filter: blur(4px)
+    z-index: 2
 
 .wrapper
     max-width: 1920px
     width: 95%
     margin: 0 auto
+
+.gray
+    color:#9fa4af
 
 .blueBack
     +gradient("../images/googles.jpg")
@@ -32,6 +37,9 @@ li
 a
     text-decoration: none
 
+.text-block
+    padding-bottom: 96rem
+
 .dark-padd
     padding: 50rem 0
     color: #756edc
@@ -45,7 +53,7 @@ a
 
 
 .light-padd
-    padding: 25rem 0
+    padding: 10rem 0
     color: #fff
 
 
@@ -74,26 +82,49 @@ a.logo img
     .btn
        +btn($fixed:false)
        box-sizing: border-box
+       color:#fff
 
 .dark
     .btn
         +btn($fixed: false, $empty: true)
         box-sizing: border-box
 .card
-    min-height: 648rem
-    padding: 25rem 40rem
+    padding: 50rem 15rem
+    border-radius: 30rem
+    background-color: #ffffff
+    border: 1px solid #d7dbe8
+    transition: 0.4s
     a
         +btn()
         box-sizing: border-box
+    &:hover
+        filter: drop-shadow(0 0 46px rgba(204,204,223,0.71))
+
+.img-figures
+    aspect-ratio: 120/108
+    object-fit: contain
+    width: 100%
+    max-width: 120rem
 
 .cardBlock 
+    width: 100%
+    gap: 53rem
+    justify-content: space-between
+.textAndBtn, .cardBlock, .persAndPrice, .priceToBtn
     display: flex
     flex-direction: column
+    text-align: center 
     align-items: center
-    text-align: center
-    width: 100%
-    min-height: 648rem
-    justify-content: center
+
+.textAndBtn, .cardBlock, .persAndPrice, .priceToBtn
+    display: flex
+    flex-direction: column
+
+.priceToBtn
+    gap: 47rem
+
+.textAndBtn
+    gap: 56rem
 
 .price b
     color: #4f4f6f
@@ -106,6 +137,11 @@ a.logo img
     font-size: 14rem
     position: relative
     padding: 0 10px
+    line-height: 1.02
+
+
+.persAndPrice
+    gap: 29rem
 
 .personal
     font-size: 14rem
@@ -119,7 +155,7 @@ a.logo img
     font-size: 16rem
     position: absolute
     left: 0
-    top: 9px
+    top: 15rem
 
 .description
     font-weight: 400
@@ -143,9 +179,12 @@ a.logo img
     max-width: 190rem
     width: 100%
     box-shadow: none
+
+.padding-blue-bl-1
+    padding: 280rem 0 51rem
       
 .padding-text-1
-    padding: 281rem 180rem
+    padding-bottom: 177rem
 
 .navigation
     display: flex
@@ -178,16 +217,28 @@ a.logo img
     &::after
         right: 0
 
+.dark-gray
+    color: #4f4f6f
+
 .upperText.violet
-        color: #6e45e2
-        &:before, &:after
-            background-color: #6e45e2
+    color: #9fa4af
+    &:before, &:after
+        background-color: #9fa4af
+
+.gray-back, footer
+    background-color: #f9fafc
 
 .padding-text-1.upperText
     color: #fff
     &:before, &:after
         background-color: #fff
 
+.arrow
+    padding: 24rem 25rem
+    border-radius: 50%
+    background-color: #fff
+    margin: 0 auto
+    cursor: pointer
 
 .flex
     display: flex
@@ -224,4 +275,6 @@ ul.menu
 
 .grid-cards
     display: grid
+    padding-bottom: 120rem
+    gap: 50rem
     grid-template-columns: repeat(3, 1fr)
