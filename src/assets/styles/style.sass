@@ -21,7 +21,7 @@ header
 
 .blueBack
     +gradient("../images/googles.jpg")
-    min-height: 40vh
+    color: #fff
 
 .blue-background, .cardSector
     text-align: center
@@ -31,6 +31,23 @@ li
 
 a
     text-decoration: none
+
+.dark-padd
+    padding: 50rem 0
+    color: #756edc
+
+.dark-padd a.logo
+    color: #37374a
+
+.light-padd a.logo, .dark-padd a.logo
+    font-size: 30rem
+    font-weight: 400
+
+
+.light-padd
+    padding: 25rem 0
+    color: #fff
+
 
 ul 
     list-style: none
@@ -127,6 +144,8 @@ a.logo img
     width: 100%
     box-shadow: none
       
+.padding-text-1
+    padding: 281rem 180rem
 
 .navigation
     display: flex
@@ -141,25 +160,35 @@ a.logo img
 
 .upperText
     gap: 20rem
-    color: #6e45e2
     text-transform: uppercase
     position: relative
     display: inline-block
     padding: 0 44rem
     &:before, &:after
         content: ""
+        background-color: #fff
         position: absolute
         display: block
         width: 24rem
         min-height: 1rem
-        background-color: #6e45e2
         top:50%
         transform: translateY(-50%)
     &:before
         left: 0
     &::after
         right: 0
-    
+
+.upperText.violet
+        color: #6e45e2
+        &:before, &:after
+            background-color: #6e45e2
+
+.padding-text-1.upperText
+    color: #fff
+    &:before, &:after
+        background-color: #fff
+
+
 .flex
     display: flex
 
@@ -173,9 +202,6 @@ ul.menu
     display: flex
     gap: 60rem
     align-items: center
-
-ul.menu.dark li a
-    color: #756edc
 
 .head 
     letter-spacing: -3px;

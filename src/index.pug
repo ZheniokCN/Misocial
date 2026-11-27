@@ -13,18 +13,19 @@ html(lang="en")
         include components/mixins 
         header
             .wrapper
-                nav
+                nav.light-padd
                     +menu(mainMenu)
         main.main
-                .blueBack
+                .blueBack.text-center
                     .wrapper 
-                        p.upperText.font-14.text-center social marketing & analystics
-                        h1.head.font-84.text-center Pricing Table   
-                        p.textMain.font-16.text-center Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
+                        .padding-text-1
+                            p.upperText.font-14.text-white social marketing & analystics
+                            h1.head.font-84 Pricing Table   
+                            p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
                 .cardSector
                     .wrapper
                         .text-block
-                            p.upperText.font-14 MICOCIAL
+                            p.upperText.font-14.violet MICOCIAL
                             h2.head.font-60 Select plan
                             p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
                         .grid-cards
@@ -33,15 +34,15 @@ html(lang="en")
                             +card(cardInfo.rocket)
                 .blue-background
                     .wrapper
-                        p.upperText.font-14 social marketing & analystics
+                        p.upperText.font-14.violet social marketing & analystics
                         h2.head.font-60 Take control of your data
                         p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
                         .flex.buttons
-                            a(href="#")3
-                            
+                            a(href="#")
                             .btnViolet get started
                             a(href="#").btnWhite explore features
         footer
             .wrapper
-                +menu(mainMenu, "dark")
+                nav.dark-padd
+                    +menu(mainMenu, "dark")
         script(type="module" src="/main.js")
