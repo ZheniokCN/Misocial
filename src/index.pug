@@ -5,12 +5,14 @@ html(lang="en")
         meta(name="viewport", content="width=device-width, initial-scale=1.0")
         title Document
         link(rel="stylesheet", href="assets/styles/style.sass")
+        meta(name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=2.0, minimum-scale=1.0")
         link(rel="preconnect" href="https://fonts.googleapis.com")
         link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
         link(href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400..900&display=swap" rel="stylesheet")
 
     body 
-        include components/mixins 
+        include components/mixins
+        .dark-bg 
         header
             .wrapper
                 nav.light-padd
@@ -33,15 +35,13 @@ html(lang="en")
                         .grid-cards
                             +card(cardInfo.satelite)
                             +card(cardInfo.mars)
-                            +card(cardInfo.rocket)
+                            +card(cardInfo.rocket).card-adapt
                 .blue-background
                     .wrapper
-                        p.upperText.font-14.violet social marketing & analystics
-                        h2.head.font-60 Take control of your data
-                        p.textMain.font-16 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.
+                        p.upperText.font-14.afterBeforeNone social marketing & analystics
+                        h2.head.font-60.padd-head.allowed-white-space Take control of your data
                         .flex.buttons
-                            a(href="#")
-                            .btnViolet get started
+                            a(href="#").btnViolet get started
                             a(href="#").btnWhite explore features
         footer
             .wrapper
