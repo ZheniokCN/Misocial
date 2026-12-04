@@ -18,6 +18,8 @@ mixin menu(mainMenu, colorTheme='light')
                 for item in mainMenu 
                     li
                         a(href=item[1]) #{item[0]}
+                li 
+                    a(href="#").buttonPopup.block get started
             p(class=colorTheme).cta_empty
                     a(href="#").btn get started
 -

@@ -1,6 +1,7 @@
 @import components/mixins
 
 html
+    scroll-behavior: smooth
     font-size: 0.7px
     +media(750)
         font-size: 0.8px
@@ -14,6 +15,7 @@ html
 *
     padding:0
     margin:0
+        
 p, h1, h2, h3, a, li, span
     font-family: "Maven Pro"
 
@@ -93,9 +95,20 @@ a.logo img
 
 .light
     .btn
-       +btn($fixed:false)
-       box-sizing: border-box
-       color:#fff
+        display: none
+        +media(850)
+            +btn($fixed:false)
+            box-sizing: border-box
+            color:#fff
+
+.buttonPopup
+    +btn($fixed:false, $empty:true)
+    padding: 25rem 20rem
+    border-radius: 50rem
+    max-width: 400rem
+    width: 100%
+    +media(850)
+        display: none
 
 .light.menu, .dark.menu
     z-index: 5
@@ -104,9 +117,15 @@ a.logo img
         gap: 60rem
         align-items: center
         white-space: nowrap
+            
+
+.dark.menu
+    display: none
+    +media(850)
+        display: flex
 
 .dark-bg
-    z-index: 3
+    z-index: 1
     display: none
     position: fixed
     top: 0
@@ -117,21 +136,22 @@ a.logo img
     backdrop-filter: blur(4px)
 
 .light.menu
+    padding: 50rem 25rem 15rem
     z-index: 5
     color: #000
     position: fixed
     top: 0
     left: -100%
     flex-direction: column
-    justify-content: space-around
     align-items: flex-start
     background-color: #fff 
     width: 80%
     min-height: 97vh
     transition: all .5s ease
-    gap: 60rem;
-    border-radius: 0 0 1000rem
+    border-radius: 0 0 40%
+    gap: 40rem
     +media(850)
+        gap: 60rem
         align-items: center
         color: #fff
         position: static
@@ -144,15 +164,35 @@ a.logo img
         align-items: center
         white-space: nowrap
 
+.light.menu li a
+    font-size: 35rem
+    position: relative
+    &:before
+        transition: 0.4s
+        content: ""
+        position: absolute
+        display: block
+        width: 100%
+        transform: scaleX(0)
+        background-color: #000
+        height: 2px
+        left: 0
+    &:hover &:before
+        transform: scaleX(1)
+        
+        
+    +media(850)
+        font-size: 16rem
+
+
 .burger
     display: block
     cursor: pointer
     +media(850)
         display: none
 
-
-
-
+footer .burger
+    display: none
 
 .dark
     .btn
@@ -199,7 +239,7 @@ a.logo img
 
 .price b
     color: #4f4f6f
-    font-weight: 400
+    font-weight: 500
     font-size: 60rem
     letter-spacing: -2px
 .price 
@@ -212,7 +252,7 @@ a.logo img
 
 .upperText.font-14.afterBeforeNone
     &:after, &:before
-        display:none
+        display: none
 
 .persAndPrice
     gap: 29rem
@@ -236,11 +276,9 @@ a.logo img
     color: #9fa4af
     font-size: 16rem
 
+.weight-500
+    font-weight: 500
 
-.buttons a.btnViolet
-    +btn($fixed: false, $empty: true)
-    max-width: 190rem
-    width: 100%
 
 .padd-head
     padding: 18rem 0 25rem
@@ -261,7 +299,8 @@ a.logo img
     padding: 280rem 0 51rem
       
 .padding-text-1
-    padding-bottom: 177rem
+    padding-bottom: 177rem 
+    text-align: center
 
 .navigation
     display: flex
@@ -308,11 +347,28 @@ a.logo img
         background-color: #fff
 
 .arrow
-    padding: 24rem 25rem
+    width: 100%
+    max-width: 14rem
+
+.textMain
+    max-width: 400rem
+    margin: 0 auto
+
+.white-round
     border-radius: 50%
     background-color: #fff
+    padding: 24rem 25rem
+    display: block
+    max-width: 64rem
     margin: 0 auto
-    cursor: pointer
+    transition: 0.4s
+    border: 1px solid transparent
+    &:hover
+        transform: scale(1.1)
+        border: 1px solid rgba(0, 0, 0, 0.4)
+
+.dark-gray
+    padding:  25rem 0 38rem
 
 .flex
     display: flex
@@ -334,7 +390,7 @@ ul.menu
 
 
 .head   
-    line-height: 1.2
+    line-height: 1
     white-space: nowrap
     +media(700)
         letter-spacing: -3px
@@ -344,6 +400,7 @@ ul.menu
 
 .font-84
     font-size: 70rem
+    padding: 40rem 0 23rem
     +media(700)
         font-size: 86rem
 
