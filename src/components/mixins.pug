@@ -12,7 +12,7 @@ mixin menu(mainMenu, colorTheme='light')
         a(href="index.html" class="logo flex gap-17")
             img(src="assets/images/logo.svg", alt="logo")
             | MISOCIAL
-        nav.nav.flex.gap-sixty
+        nav.nav.flex
             img(src="assets/images/burger-menu.svg", alt="burger").burger
             ul(class=colorTheme).menu.flex
                 for item in mainMenu 

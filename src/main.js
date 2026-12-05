@@ -3,10 +3,10 @@ import './assets/styles/style.sass'
 
 const headerBlock = document.querySelector("header"),
     mainBlock = document.querySelector(".blueBack").offsetHeight-60,
-    arrow = document.querySelector(".arrow"),
     dark = document.querySelector(".dark-bg"),
     menu = document.querySelector(".light.menu"),
-    burger  = document.querySelector(".burger")
+    burger = document.querySelector(".burger"),
+    cancel = document.querySelector(".close")
 
 window.addEventListener('scroll', function(e) {
     if(window.scrollY > mainBlock) {
@@ -19,14 +19,16 @@ window.addEventListener('scroll', function(e) {
 burger.addEventListener("click", function () {
     menu.style.left = "0"
     dark.style.display = "block"
-})
-
-arrow.addEventListener('click', function(e) {
-    window.scrollTo({ top: document.documentElement.scrollHeight * 0.33, behavior: "smooth" })
+    cancel.style.display = "block"
+    burger.style.display = "none"
 })
 
 function cancelBurger() {
     menu.style.left = "-100%"
     dark.style.display = "none"
+    cancel.style.display = "none"
+    burger.style.display = "block"
 }
-dark.addEventListener("click", cancelBurger)
+
+dark.addEventListener("click", cancelBurger);
+cancel.addEventListener("click", cancelBurger);
