@@ -34,6 +34,13 @@ header
     width: 95%
     margin: 0 auto
 
+.wrapper-cards
+    max-width: 1420px
+    width: 90%
+    margin: 0 auto
+    +media(2500)
+        max-width: 1920px
+
 .gray
     color:#9fa4af
 
@@ -70,9 +77,8 @@ a
 
 
 .light-padd
-    padding: 10rem 0
+    padding: 50rem 0 20rem 
     color: #fff
-
 
 ul 
     list-style: none
@@ -143,7 +149,7 @@ a.logo img
     backdrop-filter: blur(4px)
 
 .light.menu
-    padding: 50rem 25rem 35rem
+    padding: 80rem 25rem 35rem
     z-index: 5
     color: #000
     position: fixed
@@ -153,15 +159,16 @@ a.logo img
     align-items: flex-start
     background-color: #fff 
     width: 100%
-    min-height: 75vh
+    min-height: 100vh
     transition: all .5s ease
-    border-radius: 0 0 25rem 25rem
+    justify-content: space-around
+    border-radius: 0 0 25rem 0
     gap: 60rem
     +media(500)
         width: 80%
-        min-height: 95vh 
         border-radius: 0 0 40%
     +media(850)
+        justify-content: normal        
         align-items: center
         color: #fff
         position: static
@@ -181,8 +188,6 @@ a.logo img
         background: #fff     
     +media(850)
         font-size: 16rem
-        width: 80%
-        min-height: 97vh   
 
 .menu li a
     position: relative
@@ -414,17 +419,13 @@ ul.menu
     padding: 15rem
     border-radius: 50%
     background: #fff
-    right: 50%
     transform: translateX(50%)
-    top: 85%
-    transition: .4s
-    &:hover
-        border: 1px solid rgba(0, 0, 0, 0.6)
-        transform: translateX(50%) scale(1.2)
+    top: 15rem
+    right: 55rem
     +media(500)
-        transform: translateX(0)
+        right: 55rem
         top: 15rem
-        right: 15rem
+        transform: translateX(0)
 
 
 .head   
